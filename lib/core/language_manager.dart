@@ -152,6 +152,8 @@ class Translations {
   final String saveWorkout;
   final String saved;
   final String saveError;
+  final String lockHint;
+  final String lockScreen;
 
   // Kampfsport-Namen (nur die, die sich wirklich ändern)
   final String sportBoxen;
@@ -324,6 +326,8 @@ class Translations {
     required this.saveWorkout,
     required this.saved,
     required this.saveError,
+    required this.lockHint,
+    required this.lockScreen,
     required this.sportBoxen,
     required this.sportRingen,
     required this.deviceRunning,
@@ -498,6 +502,8 @@ class Translations {
       saveWorkout: 'Workout speichern',
       saved: 'Gespeichert!',
       saveError: 'Speichern fehlgeschlagen',
+      lockHint: 'Gesperrt – Schloss 2 Sek. halten',
+      lockScreen: 'Bildschirm sperren',
       sportBoxen: 'Boxen',
       sportRingen: 'Ringen',
       deviceRunning: '🏃 Draußen laufen',
@@ -651,6 +657,8 @@ class Translations {
       saveWorkout: 'Save Workout',
       saved: 'Saved!',
       saveError: 'Save failed',
+      lockHint: 'Locked – hold the lock for 2 sec',
+      lockScreen: 'Lock screen',
       sportBoxen: 'Boxing',
       sportRingen: 'Wrestling',
       deviceRunning: '🏃 Outdoor Running',
@@ -803,6 +811,8 @@ class Translations {
       saveWorkout: 'حفظ التمرين',
       saved: '!تم الحفظ',
       saveError: 'فشل الحفظ',
+      lockHint: 'مقفل – اضغط على القفل لمدة ثانيتين',
+      lockScreen: 'قفل الشاشة',
       sportBoxen: 'ملاكمة',
       sportRingen: 'مصارعة',
       deviceRunning: '🏃 الجري الخارجي',
@@ -955,6 +965,8 @@ class Translations {
       saveWorkout: 'Guardar Entrenamiento',
       saved: '¡Guardado!',
       saveError: 'Error al guardar',
+      lockHint: 'Bloqueado – mantén el candado 2 s',
+      lockScreen: 'Bloquear pantalla',
       sportBoxen: 'Boxeo',
       sportRingen: 'Lucha',
       deviceRunning: '🏃 Correr al aire libre',
@@ -1109,6 +1121,8 @@ class Translations {
       saveWorkout: "Enregistrer l'entraînement",
       saved: 'Enregistré !',
       saveError: "Échec de l'enregistrement",
+      lockHint: 'Verrouillé – maintiens le cadenas 2 s',
+      lockScreen: "Verrouiller l'écran",
       sportBoxen: 'Boxe',
       sportRingen: 'Lutte',
       deviceRunning: '🏃 Course en plein air',
@@ -1265,6 +1279,8 @@ class Translations {
       saveWorkout: 'Сохранить тренировку',
       saved: 'Сохранено!',
       saveError: 'Не удалось сохранить',
+      lockHint: 'Заблокировано – удерживайте замок 2 сек',
+      lockScreen: 'Заблокировать экран',
       sportBoxen: 'Бокс',
       sportRingen: 'Борьба',
       deviceRunning: '🏃 Бег на улице',
@@ -1418,6 +1434,8 @@ class Translations {
       saveWorkout: 'Salvar Treino',
       saved: 'Salvo!',
       saveError: 'Falha ao salvar',
+      lockHint: 'Bloqueado – segure o cadeado por 2 s',
+      lockScreen: 'Bloquear tela',
       sportBoxen: 'Boxe',
       sportRingen: 'Luta Livre',
       deviceRunning: '🏃 Corrida ao ar livre',

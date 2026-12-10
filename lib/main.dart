@@ -10,12 +10,14 @@ import 'screens/donation_screen.dart';
 import 'screens/fight_timer_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/interval_timer_screen.dart';
+import 'screens/screen_lock_overlay.dart';
 import 'screens/stats_screen.dart';
 import 'screens/stopwatch_screen.dart';
 import 'screens/todo_screen.dart';
 import 'services/donation_manager.dart';
 import 'services/history_repository.dart';
 import 'services/profile_manager.dart';
+import 'services/screen_lock.dart';
 import 'services/prompt_manager.dart';
 import 'services/todo_manager.dart';
 import 'services/user_settings.dart';
@@ -42,14 +44,16 @@ Future<void> main() async {
   // and listener, but we call it once to be sure on app start.
   await todos.scheduleReminderIfNeeded();
 
-  runApp(BoxTimerApp(
-    settings: settings,
-    language: language,
-    todos: todos,
-    profiles: profiles,
-    prompts: prompts,
-    donations: donations,
-  ));
+  runApp(
+    BoxTimerApp(
+      settings: settings,
+      language: language,
+      todos: todos,
+      profiles: profiles,
+      prompts: prompts,
+      donations: donations,
+    ),
+  );
 }
 
 class BoxTimerApp extends StatelessWidget {
@@ -83,6 +87,7 @@ class BoxTimerApp extends StatelessWidget {
         ChangeNotifierProvider<HistoryRepository>.value(
           value: HistoryRepository.instance,
         ),
+        ChangeNotifierProvider<ScreenLock>(create: (_) => ScreenLock()),
       ],
       child: Consumer<LanguageManager>(
         builder: (BuildContext context, LanguageManager lang, _) {
@@ -141,6 +146,7 @@ class _RootTabsState extends State<RootTabs> {
   @override
   Widget build(BuildContext context) {
     final Translations t = context.watch<LanguageManager>().t;
+    final bool locked = context.watch<ScreenLock>().isLocked;
 
     final List<(IconData, String)> tabs = <(IconData, String)>[
       (Icons.timer, t.tabFightTimer),
@@ -151,6 +157,19 @@ class _RootTabsState extends State<RootTabs> {
       (Icons.history, t.tabHistory),
     ];
 
+    // Locked: back gesture does nothing, an overlay swallows every tap.
+    return PopScope(
+      canPop: !locked,
+      child: Stack(
+        children: <Widget>[
+          _scaffold(tabs),
+          if (locked) const Positioned.fill(child: ScreenLockOverlay()),
+        ],
+      ),
+    );
+  }
+
+  Widget _scaffold(List<(IconData, String)> tabs) {
     return Scaffold(
       backgroundColor: DS.bg,
       body: IndexedStack(
@@ -185,8 +204,7 @@ class _RootTabsState extends State<RootTabs> {
                           Icon(
                             tabs[i].$1,
                             size: 22,
-                            color:
-                                _index == i ? DS.accent : DS.textTertiary,
+                            color: _index == i ? DS.accent : DS.textTertiary,
                           ),
                           const SizedBox(height: 2),
                           Text(
@@ -196,8 +214,7 @@ class _RootTabsState extends State<RootTabs> {
                             style: TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.w600,
-                              color:
-                                  _index == i ? DS.accent : DS.textTertiary,
+                              color: _index == i ? DS.accent : DS.textTertiary,
                             ),
                           ),
                         ],

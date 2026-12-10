@@ -8,6 +8,7 @@ import '../core/design_system.dart';
 import '../core/language_manager.dart';
 import '../core/models.dart';
 import '../services/prompt_manager.dart';
+import '../services/screen_lock.dart';
 import '../services/user_settings.dart';
 
 /// Port of the iOS `IntervalTimerView` — config (preset/custom) + timer.
@@ -38,6 +39,7 @@ class _IntervalTimerScreenState extends State<IntervalTimerScreen>
       IntervalWorkout.workoutFor(IntervalDevice.running, IntervalLevel.beginner),
     );
     WidgetsBinding.instance.addObserver(this);
+    _c.addListener(_unlockWhenFinished);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _c.settings = context.read<UserSettings>();
@@ -51,9 +53,15 @@ class _IntervalTimerScreenState extends State<IntervalTimerScreen>
     if (state == AppLifecycleState.resumed) _c.refreshFromClock();
   }
 
+  /// Workout done: the screen lock opens by itself.
+  void _unlockWhenFinished() {
+    if (_c.phase == TimerPhase.finished) context.read<ScreenLock>().unlock();
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _c.removeListener(_unlockWhenFinished);
     _c.dispose();
     super.dispose();
   }
@@ -356,6 +364,16 @@ class _IntervalTimerScreenState extends State<IntervalTimerScreen>
                 ),
               ),
               const Spacer(),
+              Semantics(
+                button: true,
+                label: t.lockScreen,
+                child: GestureDetector(
+                  onTap: () => context.read<ScreenLock>().lock(),
+                  child: const DSChip(
+                    child: Icon(Icons.lock_open, color: Colors.white, size: 18),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
