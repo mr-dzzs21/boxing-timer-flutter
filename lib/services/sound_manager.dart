@@ -18,8 +18,8 @@ enum SoundType {
 /// - Bell sounds (`roundStart`, `roundEnd`, `workoutEnd`) play boxClock.mp3 on
 ///   the main player; `roundWarning` plays warning10sec.mp3 on a dedicated
 ///   second player so it never cuts off the bell (and vice versa).
-/// - Audio ducks other sources (music) instead of stopping them, matching the
-///   iOS `.mixWithOthers` + `.duckOthers` session options.
+/// - Audio mixes with other sources (music) at full volume: no stopping and
+///   no ducking, matching the iOS `.mixWithOthers` session option.
 /// - `speakRound` announces the round number via TTS, cancelling any speech
 ///   that is still in progress.
 class SoundManager {
@@ -48,13 +48,13 @@ class SoundManager {
             stayAwake: false,
             contentType: AndroidContentType.sonification,
             usageType: AndroidUsageType.media,
-            audioFocus: AndroidAudioFocus.gainTransientMayDuck,
+            // No focus request: music keeps playing at full volume.
+            audioFocus: AndroidAudioFocus.none,
           ),
           iOS: AudioContextIOS(
             category: AVAudioSessionCategory.playback,
             options: const {
               AVAudioSessionOptions.mixWithOthers,
-              AVAudioSessionOptions.duckOthers,
             },
           ),
         ),
