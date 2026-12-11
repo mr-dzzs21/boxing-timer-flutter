@@ -64,39 +64,44 @@ class _ScreenLockOverlayState extends State<ScreenLockOverlay>
   Widget build(BuildContext context) {
     final Translations t = context.watch<LanguageManager>().t;
 
-    return Stack(
-      children: <Widget>[
-        // Catches every tap, including the bottom tab bar.
-        Positioned.fill(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _flashHint,
-            child: const SizedBox.expand(),
-          ),
-        ),
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: _unlockButton(t),
-                ),
-                const SizedBox(height: 10),
-                Center(
-                  child: AnimatedOpacity(
-                    opacity: _showHint ? 1 : 0,
-                    duration: const Duration(milliseconds: 200),
-                    child: _hint(t),
-                  ),
-                ),
-              ],
+    // Sits outside the Scaffold: Material gives the text its normal style
+    // (without it Flutter draws the yellow "missing Material" underline).
+    return Material(
+      type: MaterialType.transparency,
+      child: Stack(
+        children: <Widget>[
+          // Catches every tap, including the bottom tab bar.
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _flashHint,
+              child: const SizedBox.expand(),
             ),
           ),
-        ),
-      ],
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: _unlockButton(t),
+                  ),
+                  const SizedBox(height: 10),
+                  Center(
+                    child: AnimatedOpacity(
+                      opacity: _showHint ? 1 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: _hint(t),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
