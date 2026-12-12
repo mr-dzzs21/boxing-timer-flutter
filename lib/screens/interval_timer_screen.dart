@@ -325,10 +325,11 @@ class _IntervalTimerScreenState extends State<IntervalTimerScreen>
 
   String _fmt(int seconds) {
     if (seconds <= 0) return '—';
-    if (seconds < 60) return '$seconds sec';
+    if (seconds < 60) return '$seconds s';
     final int m = seconds ~/ 60;
     final int s = seconds % 60;
-    return s == 0 ? '$m min' : '$m min $s sec';
+    // 65 s → "1:05 min" (Sekunden immer zweistellig)
+    return s == 0 ? '$m min' : '$m:${s.toString().padLeft(2, '0')} min';
   }
 
   // MARK: - Timer
